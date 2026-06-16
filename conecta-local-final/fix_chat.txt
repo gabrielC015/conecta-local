@@ -1,0 +1,16 @@
+# Correção do Chat - Separar por Tipo de Usuário
+
+## Problema Identificado
+1. sendMessage usa 'provider' ou 'client' genéricos como senderId
+2. Isso faz todos os prestadores verem o mesmo chat
+3. Conversas não são filtradas por usuário
+
+## Solução
+1. Passar userId real do contexto de autenticação
+2. Filtrar conversas por tipo de usuário
+3. Usar IDs reais em vez de genéricos
+
+## Arquivos a Corrigir
+- contexts/AppDataContext.tsx - sendMessage
+- app/(client)/(tabs)/chat.tsx - passar userId
+- app/(provider)/(tabs)/chat.tsx - passar userId

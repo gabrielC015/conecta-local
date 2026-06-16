@@ -1,0 +1,33 @@
+# Correção da função sendMessage
+
+Preciso atualizar a implementação de sendMessage em AppDataContext.tsx
+
+Linha 310-335 deve ser:
+
+    sendMessage: (conversationId: string, text: string, senderType: UserType, senderName = 'Você', senderId?: string) => {
+      const trimmed = text.trim();
+      if (!trimmed) return;
+
+      const now = new Date().toISOString();
+      const realSenderId = senderId || (senderType === 'provider' ? 'provider-generic' : 'client-generic');
+      const message: AppMessage = {
+        id: uniqueId('msg'),
+        conversationId,
+        senderId: realSenderId,
+        senderName,
+        senderPhoto: senderType === 'provider' ? 'https://i.pravatar.cc/150?img=1' : 'https://i.pravatar.cc/150?img=6',
+        message: trimmed,
+        timestamp: now,
+        read: true,
+      };
+      console.log('[CHAT] Mensagem enviada:', { conversationId, senderId: realSenderId, senderType, message: trimmed });
+
+      setState((current) => ({
+        ...current,
+        messagesByConversation: {
+          ...current.messagesByConversation,
+          [conversationId]: [message, ...(current.messagesByConversation[conversationId] || [])],
+        },
+        conversations: current.conversations.map((conversation) => conversation.id === conversationId ? { ...conversation, lastMessage: trimmed, timestamp: now, unread: 0 } : conversation),
+      }));
+    },

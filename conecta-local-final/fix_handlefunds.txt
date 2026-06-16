@@ -1,0 +1,20 @@
+# Correção handleAddFunds
+
+Preciso atualizar a função handleAddFunds para usar updateWalletBalance
+
+Linha 45-53 deve ser:
+
+  const handleAddFunds = async () => {
+    const amount = Number(fundAmount.replace(',', '.'));
+    if (!Number.isFinite(amount) || amount <= 0) {
+      Alert.alert('Valor inválido', 'Informe um valor válido para adicionar à carteira.');
+      return;
+    }
+    try {
+      await updateWalletBalance(amount);
+      Alert.alert('Sucesso', `R$ ${amount.toFixed(2)} adicionado à carteira!`);
+      setFundAmount('');
+    } catch (error) {
+      Alert.alert('Erro', 'Não foi possível adicionar fundos.');
+    }
+  };
